@@ -369,9 +369,9 @@ name: each is answered by how it asks.
 
 | The agent | How it asks | What it is given |
 |---|---|---|
-| Speaks the current revision of MCP (2026-07-28): praecise-harness, a Tenzro node, which say so with every request and open with `server/discover` | `<front>`, or `<front> --http` | Each request handed to the app exactly as it came |
+| Speaks the current revision of MCP (2026-07-28): praecise-harness and other current clients, which say so with every request and open with `server/discover` | `<front>`, or `<front> --http` | Each request handed to the app exactly as it came |
 | Opens with the earlier handshake: Claude Code, Claude Desktop, Codex, Cursor, VS Code, Gemini CLI | `<front>`, or `<front> --http` | The handshake answered, and each request put to the app in the app's revision |
-| Calls functions the OpenAI way and is no MCP client: a loop over Chat Completions or Responses, a Tenzro node's `/v1/chat/completions` among them | `<front> --tools openai` for the definitions, `<front> --call <tool> '<arguments>'` for each call its model makes | The tools as function definitions, and each result as text and pictures |
+| Calls functions the OpenAI way and is no MCP client: a loop over Chat Completions or Responses, a plain `/chat/completions` loop among them | `<front> --tools openai` for the definitions, `<front> --call <tool> '<arguments>'` for each call its model makes | The tools as function definitions, and each result as text and pictures |
 
 Over HTTP it listens on this machine only, at `http://127.0.0.1:17346/mcp`. It refuses a
 request from a web page, and wants the token it keeps in
@@ -387,7 +387,7 @@ Each client's own way of being told, from its documentation as read on 26 Nov 20
 | Cursor | `.cursor/mcp.json` or `~/.cursor/mcp.json`: `{"mcpServers":{"praecise-control":{"command":"node","args":["<path>/mcp.mjs","<folder>"],"env":{"PRAECISE_CONTROL_APPS":"TextEdit,Numbers"}}}}`. Not tried |
 | VS Code | "MCP: Add Server" in the Command Palette, then "Command (stdio)". Not tried |
 | Gemini CLI | `gemini mcp add -e PRAECISE_CONTROL_APPS=TextEdit,Numbers praecise-control node <path>/mcp.mjs <folder>`, or the same `mcpServers` shape in `~/.gemini/settings.json`. Not tried |
-| A Tenzro node, or anything else on the current revision | `<front>` or `<front> --http`. Tried with requests made the way that revision makes them, not with a Tenzro node |
+| Any other client on the current revision | `<front>` or `<front> --http`. Tried with requests made the way that revision makes them, not with every such client |
 | ChatGPT, and any assistant that calls from somewhere else | The public route, below: the assistant is given `https://praecise-control.app.praecise.cloud/mcp` and the person signs in with their Praecise account. Not tried with ChatGPT itself |
 
 Why there is a file for this at all: praecise-harness speaks the current revision of
